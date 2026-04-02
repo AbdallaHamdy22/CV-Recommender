@@ -1,0 +1,25 @@
+# Environments
+.venv/
+venv/
+env/
+node_modules/
+
+# FastAPI / Python
+**/__pycache__/
+*.py[cod]
+.env
+backend/cv_rag.db
+backend/chroma_db/
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+
+# React / Frontend
+frontend/dist/
+frontend/build/
+.eslintcache
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db
