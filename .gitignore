@@ -10,14 +10,20 @@ node_modules/
 .env
 backend/cv_rag.db
 backend/chroma_db/
+chroma_db/
 backend/uploads/*
+backend/data/*
 !backend/uploads/.gitkeep
-
+!backend/data/.gitkeep
 
 # React / Frontend
 frontend/dist/
 frontend/build/
 .eslintcache
+
+# Postman / API Testing
+.postman/
+postman/
 
 # Editor & OS
 .vscode/

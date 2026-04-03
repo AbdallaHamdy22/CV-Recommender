@@ -19,9 +19,16 @@ class Settings(BaseSettings):
     # ChromaDB
     CHROMA_PERSIST_DIR: str = "./chroma_db"
 
+    # LLM Config
+    LLM_PROVIDER: str = "ollama"   # "ollama" | "groq"
+    MODEL_TEMPERATURE: float = 0.0
+
     # Ollama
     OLLAMA_MODEL: str = "mistral"
-    OLLAMA_TEMPERATURE: float = 0.0
+
+    # GROQ
+    GROQ_API_KEY: str = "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"
+    
 
     class Config:
         env_file = ".env"

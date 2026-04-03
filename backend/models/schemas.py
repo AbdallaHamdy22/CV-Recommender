@@ -57,7 +57,7 @@ class AnalyzeResponse(BaseModel):
 class CVUploadResponse(BaseModel):
     """Confirmation after a CV is uploaded and stored"""
     message:    str
-    user_id:    int
+    user_id:    str
     chunk_count: int
 """
 

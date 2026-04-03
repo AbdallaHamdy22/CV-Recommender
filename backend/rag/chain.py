@@ -1,17 +1,31 @@
 import json
-from langchain_ollama import OllamaLLM
+from pydantic import SecretStr
 from langchain_core.runnables import RunnablePassthrough
+from core.config import settings
 from langchain_core.output_parsers import StrOutputParser
 from rag.prompt import cv_analysis_prompt
 from rag.output_schema import CVAnalysisResult
 
-def load_llm() -> OllamaLLM:
+def load_llm():
     """
     Loads Mistral via Ollama.
     temperature=0 = deterministic, consistent output — important
     for structured JSON responses. We don't want creativity here.
     """
-    return OllamaLLM(model="mistral", temperature=0, format="json")
+    if settings.LLM_PROVIDER == "groq":
+        from langchain_groq import ChatGroq
+        return ChatGroq(
+            model="llama-3.1-8b-instant",
+            api_key=SecretStr(settings.GROQ_API_KEY),
+            temperature=settings.MODEL_TEMPERATURE,
+        )
+    else:
+        from langchain_ollama import OllamaLLM
+        return OllamaLLM(
+            model=settings.OLLAMA_MODEL,
+            temperature=settings.MODEL_TEMPERATURE,
+            format="json"
+        )
 
 def format_cv_chunks(docs) -> str:
     """

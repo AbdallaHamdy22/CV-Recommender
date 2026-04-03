@@ -37,8 +37,15 @@ async def upload_cv(
 
     Protected — requires valid JWT.
     """
-    # 1. Validate file type
-    ext = os.path.splitext(file.filename)[-1].lower()
+    # 1. Validate filename + type
+    filename = file.filename
+    if not filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded file must have a filename"
+        )
+
+    ext = os.path.splitext(filename)[-1].lower()
     if ext not in {".pdf", ".docx"}:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -70,7 +77,7 @@ async def upload_cv(
 
     return CVUploadResponse(
         message="CV uploaded and stored successfully",
-        user_id=current_user.id,
+        user_id=str(current_user.id),
         chunk_count=len(chunks)
     )
 
