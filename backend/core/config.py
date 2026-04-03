@@ -1,37 +1,37 @@
 # backend/core/config.py
+import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     """
-    All environment variables are read from a .env file automatically.
-    Pydantic validates types — if SECRET_KEY is missing, it crashes
-    immediately with a clear error instead of silently failing later.
+    All environment variables are read from a .env file only.
+    No defaults are provided — everything must be in .env file.
     """
 
     # JWT
-    SECRET_KEY: str = "abdalla-rag"
-    ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    SECRET_KEY: str = os.getenv("SECRET_KEY","")
+    ALGORITHM: str = os.getenv("ALGORITHM","")
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES",""))
 
     # Database
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/cv_db"
+    DATABASE_URL: str = os.getenv("DATABASE_URL","")
 
     # ChromaDB
-    CHROMA_PERSIST_DIR: str = "./chroma_db"
+    CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR","")
 
     # LLM Config
-    LLM_PROVIDER: str = "ollama"   # "ollama" | "groq"
-    MODEL_TEMPERATURE: float = 0.0
+    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER","")
+    MODEL_TEMPERATURE: float = float(os.getenv("MODEL_TEMPERATURE",""))
 
     # Ollama
-    OLLAMA_MODEL: str = "mistral"
+    OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL","")
 
     # GROQ
-    GROQ_API_KEY: str = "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"
-    
+    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY","")
 
     class Config:
         env_file = ".env"
+        env_file_encoding = "utf-8"
 
 
 # Single instance imported everywhere — never instantiate Settings() twice
