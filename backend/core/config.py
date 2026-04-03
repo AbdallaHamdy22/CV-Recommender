@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     # JWT
     SECRET_KEY: str = os.getenv("SECRET_KEY","")
     ALGORITHM: str = os.getenv("ALGORITHM","")
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES",""))
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES",30))
 
     # Database
     DATABASE_URL: str = os.getenv("DATABASE_URL","")
@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     # LLM Config
     LLM_PROVIDER: str = os.getenv("LLM_PROVIDER","")
-    MODEL_TEMPERATURE: float = float(os.getenv("MODEL_TEMPERATURE",""))
+    MODEL_TEMPERATURE: float = float(os.getenv("MODEL_TEMPERATURE",0.0))
 
     # Ollama
     OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL","")
