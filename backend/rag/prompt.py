@@ -3,7 +3,7 @@ from langchain_core.prompts import PromptTemplate
 cv_analysis_prompt = PromptTemplate(
     input_variables=["cv_chunk", "job_description"],
     template="""
-    You are an expert technical recruiter and career coach.
+    You are an expert general recruiter and career coach.
 
     You are given relevant excerpts from a candidate's CV and a job description.
     Your task is to analyze how suitable this candidate is for the job.

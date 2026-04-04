@@ -1,5 +1,6 @@
 // src/pages/Login.tsx
-import { useState, FormEvent } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { login, register } from "../api/client";
 import { useAuth } from "../context/AuthContext";
@@ -29,8 +30,8 @@ export default function Login() {
         await loginUser(res.data.access_token);
         navigate("/");
       }
-    } catch (err: any) {
-      setError(err.response?.data?.detail || "Something went wrong");
+    } catch (err: unknown) {
+      setError((err as { response?: { data?: { detail?: string } } }).response?.data?.detail || "Something went wrong");
     } finally {
       setLoading(false);
     }

@@ -4,8 +4,8 @@ import {
   useContext,
   useState,
   useEffect,
-  ReactNode,
 } from "react";
+import type { ReactNode } from "react";
 import { getMe } from "../api/client";
 
 interface User {

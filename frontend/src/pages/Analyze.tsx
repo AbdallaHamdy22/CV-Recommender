@@ -1,5 +1,6 @@
 // src/pages/Analyze.tsx
-import { useState, useRef, DragEvent } from "react";
+import { useState, useRef } from "react";
+import type { DragEvent } from "react";
 import { uploadCV, analyzeCV, deleteCV } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import styles from "./Analyze.module.css";
