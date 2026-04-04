@@ -1,0 +1,31 @@
+# ── Parsing ───────────────────────────────────────────
+pdfplumber
+python-docx
+
+# ── LangChain core + community integrations ───────────
+langchain
+langchain-community
+langchain-ollama
+langchain-chroma
+
+# ── Embeddings (local, no API key needed) ─────────────
+sentence-transformers
+
+# ── Vector Store ──────────────────────────────────────
+chromadb
+
+# ── Output schema validation ──────────────────────────
+pydantic
+
+# ── Authentication & Security ──────────────────────────
+passlib[bcrypt]
+python-jose[cryptography]
+SQLAlchemy
+psycopg2-binary
+
+# ── Web Framework ─────────────────────────────────────
+fastapi
+uvicorn
+
+email-validator 
+
